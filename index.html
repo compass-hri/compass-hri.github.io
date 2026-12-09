@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>COMPASS | What Can My Robot Do?</title>
+<meta name="description" content="COMPASS previews the distinct behaviors a frozen diffusion policy can perform at the current state, so the operator selects an intended outcome instead of authoring motion guidance.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy">
+<meta property="og:description" content="COMPASS previews the distinct behaviors a frozen diffusion policy can perform at the current state, so the operator selects an intended outcome instead of authoring motion guidance.">
+<meta property="og:url" content="https://compass-hri.github.io/">
+<meta property="og:image" content="https://compass-hri.github.io/static/images/social_preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="COMPASS previews the distinct behaviors a robot policy can perform; the operator looks up each one and selects one to execute.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://compass-hri.github.io/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231a1a1a'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f1da88'/%3E%3Ccircle cx='24' cy='9' r='2.6' fill='%23d4940a'/%3E%3Ccircle cx='8.5' cy='10' r='2.6' fill='%23d4940a'/%3E%3Ccircle cx='10' cy='24' r='2.6' fill='%23d4940a'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<!-- Section nav. The rail shows when there is room beside the content; the
+     strip takes over below that. Both are driven by the same link list. -->
+<nav class="progress-sidebar" aria-label="Page progress">
+  <div class="progress-track">
+    <div class="progress-line"></div>
+    <div class="progress-line-fill"></div>
+    <div class="progress-item"><a href="#overview"><span class="progress-dot"></span><span class="progress-label">Overview</span></a></div>
+    <div class="progress-item"><a href="#why"><span class="progress-dot"></span><span class="progress-label">Why Preview</span></a></div>
+    <div class="progress-item"><a href="#demo"><span class="progress-dot"></span><span class="progress-label">Covering Modes</span></a></div>
+    <div class="progress-item"><a href="#method"><span class="progress-dot"></span><span class="progress-label">How It Works</span></a></div>
+    <div class="progress-item"><a href="#results"><span class="progress-dot"></span><span class="progress-label">Results</span></a></div>
+    <div class="progress-item"><a href="#episodes"><span class="progress-dot"></span><span class="progress-label">Full Episodes</span></a></div>
+    <!-- <div class="progress-item"><a href="#vr"><span class="progress-dot"></span><span class="progress-label">VR Application</span></a></div> -->
+  </div>
+</nav>
+
+<nav class="strip-nav" aria-label="Sections">
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#why">Why preview</a></li>
+    <li><a href="#demo">Covering modes</a></li>
+    <li><a href="#method">How it works</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#episodes">Full episodes</a></li>
+    <!-- <li><a href="#vr">VR application</a></li>
+    <li><a href="#limitations">Limitations</a></li> -->
+    <!-- <li><a href="#bibtex">BibTeX</a></li> -->
+  </ol>
+</nav>
+
+<main class="main-content">
+
+  <!-- ============================== HERO ============================== -->
+  <section id="overview" class="hero-flow" aria-labelledby="hero-title">
+    <div class="hero-orb" aria-hidden="true"></div>
+
+    <h1 id="hero-title" class="hero-text">What can my robot do?</h1>
+    <p class="sub-hero-text">Revealing Policy Modes through Guided Diffusion for Shared Autonomy</p>
+
+    <p class="byline">
+      <span class="authors">
+        <span class="author">Y. Isabel Liu<sup>&dagger;*</sup></span>,
+        <span class="author">Abraham George<sup>&Dagger;</sup></span>,
+        <span class="author">Dong-Ki Kim<sup>&Dagger;</sup></span>,
+        <span class="author">Rumi Loghmani<sup>&Dagger;</sup></span>,
+        <span class="author">Shayegan Omidshafiei<sup>&Dagger;</sup></span>,
+        <span class="author">Tom Silver<sup>&sect;</sup></span>,
+        <span class="author">Mohamed Kari<sup>&Dagger;</sup></span>
+      </span>
+      <span class="affiliation">
+        <span class="aff"><sup>&dagger;</sup>MIT CSAIL</span>
+        <span class="aff"><sup>&Dagger;</sup>FieldAI</span>
+        <span class="aff"><sup>&sect;</sup>Princeton University</span>
+        <span class="aff"><sup>*</sup>Work completed during FieldAI internship</span>
+      </span>
+    </p>
+
+    <div class="hero-actions">
+      <!-- Placeholder: replace href with the arXiv abstract URL (https://arxiv.org/abs/XXXX.XXXXX) once it is live. -->
+      <a class="cta primary" href="#">arXiv</a>
+      <span class="interactive-badge">paper under review</span>
+      <!-- <a class="cta" href="#bibtex">BibTeX</a> -->
+    </div>
+
+    <figure class="media hero-video" id="video">
+      <div class="frame ratio-16x9">
+        <video data-slot controls playsinline preload="metadata" src="static/videos/overview.mp4"></video>
+        <div class="ph">
+          <span class="ph-path">static/videos/overview.mp4</span>
+          <span>Overview video with narration.</span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="teaser">
+      <div class="teaser-scroll">
+        <!-- The four mode frames in panel (B) are hover targets. Their --x/--y are
+             percentages of the figure, measured off the source PDF; see ASSETS.md. -->
+        <div class="teaser-stage" data-teaser>
+          <picture>
+            <source srcset="static/images/teaser.webp" type="image/webp">
+            <img class="teaser-figure" src="static/images/teaser.jpg" width="1916" height="923" decoding="async"
+                 alt="Three panels. (A) In the headset the policy previews a set of distinct behaviors over the MealAssist scene. (B) The operator looks up each one: mode 0 picks up the trash bin to clean up, mode 1 picks up the milk bottle to serve milk, mode 2 picks up the platter to serve a cookie, mode 3 stays static to wait for the user to eat. (C) The operator selects one and the policy executes it.">
+          </picture>
+
+          <button type="button" class="mode-hotspot" style="--x: 40.292%; --y: 7.367%"
+                  aria-label="Mode 0, pick up trash bin to clean up: watch the robot carry it out">
+            <video class="mode-hotspot-video" muted loop playsinline preload="none"
+                   src="static/videos/teaser-mode0-cleanup.mp4"></video>
+          </button>
+
+          <button type="button" class="mode-hotspot" style="--x: 55.010%; --y: 7.367%"
+                  aria-label="Mode 1, pick up milk bottle to serve milk: watch the robot carry it out">
+            <video class="mode-hotspot-video" muted loop playsinline preload="none"
+                   src="static/videos/teaser-mode1-serve-milk.mp4"></video>
+          </button>
+
+          <button type="button" class="mode-hotspot" style="--x: 40.292%; --y: 56.663%"
+                  aria-label="Mode 2, pick up platter to serve cookie: watch the robot carry it out">
+            <video class="mode-hotspot-video" muted loop playsinline preload="none"
+                   src="static/videos/teaser-mode2-serve-cookie.mp4"></video>
+          </button>
+
+          <button type="button" class="mode-hotspot" style="--x: 55.010%; --y: 56.663%"
+                  aria-label="Mode 3, stay static to wait for the user to eat: watch the robot carry it out">
+            <video class="mode-hotspot-video" muted loop playsinline preload="none"
+                   src="static/videos/teaser-mode3-wait.mp4"></video>
+          </button>
+        </div>
+      </div>
+
+      <figcaption class="teaser-hint">
+        <svg class="teaser-hint-cursor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 2.5 19 12l-6.6 1.3L9 20z" fill="currentColor"></path>
+        </svg>
+        <span>
+          <span class="hint-hover">Hover</span><span class="hint-tap">Tap</span> a mode in panel (B) to watch the
+          robot execute the behavior in MealAssist. <span class="hint-pan">Swipe the figure to see all three panels.</span>
+        </span>
+      </figcaption>
+    </figure>
+
+    <div class="hero-caption-wrap">
+      <p class="hero-caption">
+        COMPASS answers &ldquo;what can my robot do?&rdquo; before asking the operator to choose from the resulting 
+        list of meaningful robot action possibilities. It introspects the distinct behaviors the underlying diffusion policy 
+        can perform at the current state and presents a preview; the operator inspects the alternatives in a head-mounted 
+        display and selects one to execute.
+      </p>
+    </div>
+
+    <div class="hero-abstract" id="abstract">
+      <h2 class="hero-abstract-title">Abstract</h2>
+      <div class="prose">
+      <p>
+        Diffusion policies for shared autonomy enable robot operators to communicate their manipulation intent
+        with motion guidance. However, in this established paradigm, information flows only in one direction:
+        <em>from</em> the operator <em>to</em> the robotic system. The operator's steering signal can be ineffective or
+        accidentally steer the robot out of distribution. In this paper, we aim to invert the flow of
+        information such that the robot communicates its action capabilities to the user first. To this end,
+        we propose COMPASS, a shared-autonomy system which provides <em>previews</em> of distinct behaviors the robot
+        can perform in the current context, and subsequently enables the operator to <em>select</em> among them to
+        express intent. COMPASS represents a behavior by its <em>outcome</em>, the task-relevant configuration
+        it will reach in the near future. COMPASS uncovers the available behavior modes by repelling
+        successive denoising samples from those already found. Throughout, the policy's weights remain
+        unchanged. On three long-horizon bimanual tasks with a Unitree G1 robot, we show that COMPASS follows
+        the operator's intent in more than 80% of episodes. Compared with policy steering baselines, it
+        doubles success rate while cutting operator interactions from 8&ndash;14 to 2&ndash;6 inputs and the
+        out-of-distribution rate from 8&ndash;34% to 0&ndash;2%. Compared with alternative sampling and
+        clustering techniques, it uncovers more true and rare modes from the policy, without fabricating
+        spurious ones. These results suggest that shared autonomy benefits from showing the operator what the
+        robot can do before asking what it should do.
+      </p>
+      </div>
+    </div>
+
+    <div class="hero-waves" aria-hidden="true">
+      <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+           viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+        <defs>
+          <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+        </defs>
+        <g class="wave-parallax">
+          <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(212,148,10,0.30)"></use>
+          <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(241,218,136,0.45)"></use>
+          <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(147,51,234,0.12)"></use>
+          <use xlink:href="#gentle-wave" x="48" y="7" fill="rgba(37,99,235,0.18)"></use>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================== WHY ============================== -->
+  <div class="tagline" id="why">Why Show the Robot's Action Possibilities First?</div>
+  <section class="section card-surface">
+    <div class="section-head">
+      <h2>Steering requires the operator to translate their intent into motion guidance</h2>
+    </div>
+    <div class="prose">
+      <p>
+        In policy steering, the operator translates intent into motion guidance that biases the denoising
+        process. Choosing the guidance requires the operator to anticipate how the policy will respond. 
+        Guidance outside the learned behaviors is either ineffective or drives the policy out of distribution, where
+        imitation-trained policies fail.
+      </p>
+      <p>
+        COMPASS inverts this. The robot previews the behaviors it can perform in the current context, and the
+        operator expresses intent by selecting among them. The operator chooses a desired outcome without
+        translating it into motion guidance, and if none of the previewed behaviors matches their intent, they
+        recognize the mismatch before anything is executed.
+      </p>
+    </div>
+
+    <figure class="media" data-sync>
+      <div class="pair-grid">
+        <div>
+          <div class="frame ratio-16x9">
+            <video data-slot muted playsinline preload="metadata" src="static/videos/steering_SnackPack.mp4"></video>
+            <div class="ph">
+              <span class="ph-path">static/videos/steering_SnackPack.mp4</span>
+              <span>Policy steering with a point placed toward the left box. The arm passes through the point
+                and packs the right box.</span>
+            </div>
+          </div>
+          <p class="pair-label">Policy steering &mdash; the operator specifies a motion</p>
+        </div>
+        <div>
+          <div class="frame ratio-16x9">
+            <video data-slot muted playsinline preload="metadata" src="static/videos/COMPASS_SnackPack.mp4"></video>
+            <div class="ph">
+              <span class="ph-path">static/videos/COMPASS_SnackPack.mp4</span>
+              <span>COMPASS at the same state: the preview appears, the operator taps the outcome that packs
+                the left box, and the robot follows it.</span>
+            </div>
+          </div>
+          <p class="pair-label pair-label-ours">COMPASS &mdash; the operator selects an outcome</p>
+        </div>
+      </div>
+      <figcaption class="caption-wide">
+        <button class="play-both" type="button">Play both from the start</button>
+        <span class="caption-text">
+          The same <em>SnackPack</em> state, where the operator wants to place the green PopCorners in the left box. The
+          steering point lies on a path toward the right box, so the policy fails to be guided effectively and still
+          places the PopCorners in the wrong box. In comparison, COMPASS previews the actions the robot can perform in the current context,
+          and the operator can simply hover and tap to choose a desired outcome.
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================== INTERACTIVE DEMO ============================== -->
+  <div class="tagline" id="demo">Covering the Outcome Modes</div>
+  <section class="section card-surface" id="mode-demo">
+    <div class="section-head">
+      <h2>One denoising pass finds the dominant behaviors; successive passes use repulsion to find the rare ones</h2>
+      <p>
+        COMPASS builds its preview over successive passes. Each pass denoises a batch of action
+        chunks; their predicted outcomes are pooled with earlier passes and re-clustered into
+        <span class="k-mode">modes</span>, and every mode found so far <span class="k-repel">repels</span> the
+        samples of the next pass. The recording below shows the preview it produces at one
+        <em>SnackPack</em> decision point.
+      </p>
+    </div>
+
+    <div class="preview-grid">
+      <figure class="preview-stage">
+        <div class="frame ratio-preview">
+          <video data-slot controls muted loop playsinline preload="metadata" src="static/videos/outcomes_compass.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/outcomes_compass.mp4</span>
+            <span>COMPASS preview: hovering each mode in turn draws its rollout into the scene.</span>
+          </div>
+        </div>
+      </figure>
+
+      <div class="preview-side">
+        <h3 class="preview-menu-title">Outcome Mode Preview</h3>
+        <ol class="mode-menu">
+          <li class="mode-card" style="--mode-color: #f26b4d">
+            <span class="mode-card-head"><span class="mode-card-idx">mode 0</span></span>
+            <span class="mode-card-name">Pick up PopCorners from the left with the left hand</span>
+            <span class="mode-card-meta">left gripper &middot; 2.7 s &middot; 214 samples</span>
+          </li>
+          <li class="mode-card" style="--mode-color: #3dcc70">
+            <span class="mode-card-head"><span class="mode-card-idx">mode 1</span></span>
+            <span class="mode-card-name">Pick up PopCorners from the right with the right hand</span>
+            <span class="mode-card-meta">right gripper &middot; 1.8 s &middot; 21 samples</span>
+          </li>
+          <li class="mode-card" style="--mode-color: #3dcc70">
+            <span class="mode-card-head"><span class="mode-card-idx">mode 2</span></span>
+            <span class="mode-card-name">Pick up PopCorners from the middle with the right hand</span>
+            <span class="mode-card-meta">right gripper &middot; 3.0 s &middot; 5 samples</span>
+          </li>
+        </ol>
+        <p class="preview-note">
+          Recorded in the headset at a single decision point. Hovering an outcome traces the corresponding
+          motion the robot would execute through the scene, so each behavior can be thoroughly inspected
+          before it is chosen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== METHOD ============================== -->
+  <div class="tagline" id="method">How COMPASS Works</div>
+  <section class="section card-surface">
+    <div class="section-head">
+      <h2>One small network, added to a frozen policy at inference</h2>
+      <p>
+        COMPASS constructs a preview of the latent policy modes at points in time meaningful to the user,
+        which we call <em>decision points</em>. It represents each mode by its task-relevant outcome,
+        estimates the available outcomes through repeated guided sampling, and executes the operator's
+        choice. <span class="k-mode">Throughout, the policy is used only at inference: COMPASS adds one
+        small network and leaves its weights unchanged.</span>
+      </p>
+    </div>
+
+    <!-- Beat 1: the setup, in the operator's own view. -->
+    <div class="beat">
+      <div class="beat-text">
+        <h3>Decision points and outcomes</h3>
+        <p>
+          We place decision points at boundaries between behavior segments, so the operator can choose how
+          the task continues before the next segment begins. The boundaries are motion changepoints in the
+          policy's own sampled action chunks, detected from two proprioceptive signals: the inter-hand
+          transform, which labels every frame as coupled, leader&ndash;follower, or parallel, and gripper
+          transitions, where a gripper crosses its open/close threshold. Decision points are the union of
+          the two, and the detector returns them before execution begins.
+        </p>
+        <p>
+          We then distinguish behaviors by the configurations they reach. A sample's <em>outcome</em> is its
+          task-relevant configuration at the next decision point: per-arm end-effector keypoints and gripper
+          widths. It is read off the sampled chunk, so evaluating it needs no dynamics model or forward simulation.
+        </p>
+      </div>
+      <figure class="media beat-media">
+        <div class="frame ratio-16x9">
+          <video data-slot controls muted loop playsinline preload="metadata" src="static/videos/step_decision_points.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/step_decision_points.mp4</span>
+            <span>A sequence of decision points in SnackPack, with the sampled trajectories and the
+              operator's choice at each one.</span>
+          </div>
+        </div>
+        <figcaption>
+          A sequence of decision points in SnackPack through which the operator seals a box with intricate
+          bimanual coordination
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Beat 2: one pass of guided sampling, as an explorable figure. -->
+    <div class="mfx" data-mfx>
+      <div class="mfx-head">
+        <h3>One guided denoising pass</h3>
+        <p>
+          Each pass denoises a batch of action chunks in parallel; the diagram follows one.
+        </p>
+      </div>
+
+      <div class="mfx-body">
+        <div class="mfx-stage">
+          <div class="mfx-figure" data-mfx-figure>
+            <img class="mfx-base" src="static/images/method_figure.webp" alt="The COMPASS sampling
+              architecture: a frozen diffusion policy conditioned on egocentric RGB and proprioception, an
+              outcome predictor reading the noised action chunk, a repulsion penalty computed against the
+              modes found so far, and its gradient added to the policy's noise prediction.">
+            <div class="mfx-layers" aria-hidden="true">
+              <div class="mfx-layer" data-group="1"></div>
+              <div class="mfx-layer" data-group="2"></div>
+              <div class="mfx-layer" data-group="3"></div>
+              <div class="mfx-layer" data-group="4"></div>
+            </div>
+          </div>
+          <p class="mfx-hint" data-mfx-hint>Point anywhere on the diagram</p>
+        </div>
+
+        <div class="mfx-side">
+          <ul class="mfx-keys" data-mfx-keys>
+            <li>
+              <button type="button" data-group="1" aria-describedby="mfx-panel">
+                <span class="mfx-key-dot" data-group="1"></span>
+                <span class="mfx-key-name">Frozen diffusion policy</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-group="2" aria-describedby="mfx-panel">
+                <span class="mfx-key-dot" data-group="2"></span>
+                <span class="mfx-key-name">Outcome predictor</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-group="3" aria-describedby="mfx-panel">
+                <span class="mfx-key-dot" data-group="3"></span>
+                <span class="mfx-key-name">Outcome-space repulsion</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-group="4" aria-describedby="mfx-panel">
+                <span class="mfx-key-dot" data-group="4"></span>
+                <span class="mfx-key-name">Mode estimation</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="mfx-panel" id="mfx-panel" data-mfx-panel tabindex="0" aria-live="polite">
+            <p class="mfx-idle" data-mfx-idle>
+              Hover over an icon above, or any component on the diagram to understand how COMPASS works.
+            </p>
+            <p class="mfx-idle" data-mfx-idle>
+              Click on an icon to scroll.
+            </p>
+
+            <article class="mfx-card" data-group="1" hidden>
+              <h4><span class="mfx-key-dot" data-group="1"></span>Frozen diffusion policy</h4>
+              <div class="mfx-card-body">
+                <p>
+                  The policy we steer is pretrained and frozen. Its noise-prediction network
+                  &epsilon;<sub>&theta;</sub> reads the noised action chunk, the denoising step, and
+                  observation conditioning fused from egocentric RGB and proprioception.
+                </p>
+                <p>
+                  COMPASS uses it only at inference; the weights are never retrained or finetuned. 
+                  Each previewed chunk is a sample from the policy's own distribution.
+                </p>
+              </div>
+            </article>
+
+            <article class="mfx-card" data-group="2" hidden>
+              <h4><span class="mfx-key-dot" data-group="2"></span>Outcome predictor</h4>
+              <div class="mfx-card-body">
+                <p>
+                  To evaluate our penalty during denoising, we need to predict a chunk's outcome at its next decision point while the chunk is still noisy.
+                  The outcome predictor &phi;<sub>&phi;</sub> maps a partially denoised chunk to the
+                  configuration it will reach, with a scalar variance in the units of the outcome space.
+                </p>
+                <p>
+                  It is a small transformer over a readout token, an observation token, and a chunk token
+                  from a temporal convolution, with the denoising step entering through AdaLN-Zero. Training
+                  uses demonstration chunks noised with the policy's schedule. The loss is a variance-weighted
+                  negative log-likelihood.
+                </p>
+              </div>
+            </article>
+
+            <article class="mfx-card" data-group="3" hidden>
+              <h4><span class="mfx-key-dot" data-group="3"></span>Outcome-space repulsion</h4>
+              <div class="mfx-card-body">
+                <p>
+                  Given the modes found so far, we seek action chunks whose outcomes differ from them. A
+                  <span class="k-repel">repulsion penalty</span> scores predicted outcomes near the existing
+                  representatives.
+                </p>
+                <p>
+                  Its gradient is added to the frozen policy's noise prediction at every denoising step,
+                  steering the sample away from the known modes while the policy fills out the motion to get
+                  there. Guidance vanishes when the mode set is empty or the gradient is zero.
+                </p>
+              </div>
+            </article>
+
+            <article class="mfx-card" data-group="4" hidden>
+              <h4><span class="mfx-key-dot" data-group="4"></span>Mode estimation</h4>
+              <div class="mfx-card-body">
+                <p>
+                  On completion, each chunk's outcome is recorded at its next decision point and pooled with
+                  the outcomes of previous passes. Re-clustering the pool yields the
+                  new mode set, with each cluster represented by the sampled outcome nearest its centroid.
+                </p>
+                <p>
+                  Mode extraction returns the corresponding action chunks along with their outcomes, so
+                  every previewed outcome is ready for selection and execution.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3: zooming out from one pass to the whole sampling loop. -->
+    <!-- <div class="beat beat-reverse">
+      <div class="beat-text">
+        <h3>Passes until nothing new appears</h3>
+        <p>
+          Sampling begins with an unguided batch of action chunks, which gives the first mode estimate. Each
+          subsequent pass draws a new batch under the repulsion update, adds it to the pool, and re-estimates
+          the modes from the expanded pool. The loop stops once consecutive passes leave the mode count
+          unchanged.
+        </p>
+        <p>
+          The representatives used for repulsion always come from <em>fully denoised</em> chunks. Our outcome
+          map distinguishes behaviors as finely as two grasps at different points on the same object, and
+          such distinctions are difficult to resolve between samples whose outcomes are still changing, so
+          the mode set is held fixed throughout a pass. Sampling adds under two seconds per decision point,
+          while the operator inspects the scene.
+        </p>
+      </div>
+      <figure class="media beat-media">
+        <img class="beat-figure" src="static/images/method_passes.webp" alt="Three passes of sampling. The
+          mode set starts empty; each pass adds a sample whose outcome is far enough from the existing modes
+          to count as new, and the previewed set grows from one entry to three.">
+        <figcaption>
+          The mode set after each pass. Each new sample is steered away from the outcomes already in the set,
+          so a pass either adds a mode or leaves the count unchanged. Some outcome modes may remain
+          unsampled.
+        </figcaption>
+      </figure>
+    </div> -->
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <div class="tagline" id="results">Real-Robot Results</div>
+
+  <section class="section card-surface">
+    <div class="section-head">
+      <h2>Three long-horizon bimanual tasks on a Unitree G1</h2>
+      <p>
+        We evaluate COMPASS on three real-world, long-horizon, multimodal, bimanual tasks, with one diffusion policy per task, each pretrained on 50 demonstrations. 
+        Every method uses the same frozen policies, the same headset, and the same tracked controllers, and each baseline's free parameters are
+        tuned by grid search on held-out states. All three tasks require the operator to indicate an intent for the policy to follow, 
+        e.g., a block-stacking order, a food-serving sequence, a flavor- or color-to-box map. Such intent is not inferable from the scene, and an unassisted policy realizes it in at most 6% of episodes.
+      </p>
+    </div>
+    <figure class="media">
+      <div class="frame ratio-env">
+        <img data-slot src="static/images/environments.webp" alt="The three evaluation environments: BlockStack, MealAssist, and SnackPack, each shown as a row of snapshots in chronological order.">
+        <div class="ph">
+          <span class="ph-path">static/images/environments.webp</span>
+          <span>Environment figure: <em>BlockStack</em>, <em>MealAssist</em>, and <em>SnackPack</em>, with
+            snapshots in chronological order.</span>
+        </div>
+      </div>
+      <figcaption>
+        <strong>BlockStack</strong> builds a tower of four colored blocks in an assigned order.
+        <strong>MealAssist</strong> runs three phases: putting out kitchenware, serving food, and cleaning up
+        leftovers. <strong>SnackPack</strong> sorts deformable snack bags by flavor or by color into two boxes
+        and closes them. An episode succeeds when all subtasks are completed in the assigned order.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section card-surface">
+    <div class="section-head">
+      <h2>Preview and selection realizes operator intent</h2>
+      <p>
+        COMPASS realizes the assigned intent in over 80% of episodes on every task, doubling success rates of the
+        strongest baselines, at close to one operator input per decision point. Intent progress above 0.95 shows that
+        even the failing episodes realize most of the intent. Compared to policy steering, COMPASS's preview-and-selection pipeline
+        helps reduce operator interactions from 8&ndash;14 to 2&ndash;6 inputs and the out-of-distribution rate from 8&ndash;34% to 0&ndash;2%.
+      </p>
+    </div>
+
+    <div class="chart" id="main-chart">
+      <div class="chart-controls">
+        <div class="seg" role="group" aria-label="Task" data-group="task">
+          <button type="button" aria-pressed="true"  data-val="blockstack">BlockStack</button>
+          <button type="button" aria-pressed="false" data-val="mealassist">MealAssist</button>
+          <button type="button" aria-pressed="false" data-val="snackpack">SnackPack</button>
+        </div>
+        <div class="seg" role="group" aria-label="Metric" data-group="metric">
+          <button type="button" aria-pressed="true"  data-val="sr">Success rate</button>
+          <button type="button" aria-pressed="false" data-val="ip">Intent progress</button>
+          <button type="button" aria-pressed="false" data-val="oi">Operator interactions</button>
+          <button type="button" aria-pressed="false" data-val="ood">OOD rate</button>
+          <button type="button" aria-pressed="false" data-val="time">Completion time</button>
+        </div>
+      </div>
+      <p class="chart-note" aria-live="polite"></p>
+      <div class="bars" role="list"></div>
+      <p class="chart-foot">
+        50 trials per method per task. Success rate and OOD rate show binomial standard errors; intent progress,
+        operator interactions, and completion time show standard deviations. Episode time limits are
+        80&nbsp;s for BlockStack, 300&nbsp;s for MealAssist, and 200&nbsp;s for SnackPack.
+      </p>
+    </div>
+
+    <details class="defs">
+      <summary>How the metrics are defined</summary>
+      <dl>
+        <dt>Success rate</dt>
+        <dd>Fraction of episodes whose trajectory lies in the operator's intent, judged in hindsight by an
+          evaluator who knows the assigned intent and observes the full episode.</dd>
+        <dt>Intent progress</dt>
+        <dd>A dense counterpart to success. The intent factors into verifiable requirements fixed before the
+          episode runs, for example a meal into an ordered sequence of servings; progress is the fraction of
+          requirements realized as intended.</dd>
+        <dt>Operator interactions</dt>
+        <dd>Number of inputs the operator supplies per episode. Among methods that keep the robot in
+          distribution, fewer and lower-dimensional inputs are preferred.</dd>
+        <dt>OOD failure rate</dt>
+        <dd>Fraction of episodes terminated by an unrecoverable behavior outside the policy's training
+          distribution.</dd>
+        <dt>Completion time</dt>
+        <dd>Wall-clock episode duration, conditioned on success.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <!-- <section class="section card-surface">
+    <div class="section-head">
+      <h2>Steering fails by asking for a <em>how</em></h2>
+      <p>
+        Steering visualizes only the chunk about to be executed, not what the policy can do, so the operator
+        arrives at usable guidance by trial and error. Two failures follow. In the first, the guidance is
+        achieved but the intent is not: a point meant for one box also lies on a trajectory toward the other,
+        and the policy passes through it on its way to the wrong one. In the second, the drawn motion matches
+        none of the learned behaviors &mdash; easy to do, since the same outcome can be reached by very
+        different motions &mdash; and guidance pulls the chunk off the policy's manifold.
+      </p>
+    </div>
+    <div class="media duo">
+      <figure>
+        <div class="frame ratio-4x3">
+          <video data-slot controls muted playsinline preload="metadata" src="static/videos/itps_pass_through.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/itps_pass_through.mp4</span>
+            <span>The arm passes through the operator's point and continues to the wrong box.</span>
+          </div>
+        </div>
+        <figcaption>(a) The guidance is satisfied and the intent is not.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame ratio-4x3">
+          <video data-slot controls muted playsinline preload="metadata" src="static/videos/itps_ood.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/itps_ood.mp4</span>
+            <span>The sketched path matches no learned behavior; the chunk deforms and the policy leaves its
+              distribution.</span>
+          </div>
+        </div>
+        <figcaption>(b) The drawn motion matches no learned behavior.</figcaption>
+      </figure>
+    </div>
+    <div class="prose" style="margin-top: 24px;">
+      <p>
+        On the tasks with more intricate motions, <em>MealAssist</em> and <em>SnackPack</em>, this drives the
+        steering baselines out of distribution in 14 to 34% of episodes. Preview avoids most of these
+        failures, because the operator never authors a target: every offered behavior is a sample the policy
+        itself produced. Such failures can still occur depending on how a method perturbs samples during
+        denoising. In-batch repulsion of raw action vectors yields trajectories that violate physical
+        constraints, and moving that repulsion to end-effector positions halves the OOD rate on
+        <em>MealAssist</em> and <em>SnackPack</em>. COMPASS repels only in outcome space, so OOD stays at most
+        2% &mdash; one episode in fifty.
+      </p>
+    </div>
+  </section> -->
+
+  <section class="section card-surface" id="faithfulness">
+    <div class="section-head">
+      <h2>Faithfulness of the exposed modes</h2>
+      <p>
+        Methods that share the preview-and-selection interface still differ in the quantity and quality of the
+        modes they offer. We annotate the <em>MealAssist</em> decision points at which kitchenware is out and 
+        food supplies remain, one of the richest branches in our tasks. There, the operator may serve milk or 
+        cookies, wait for the user, or clear leftovers. At each such state from 50 episode recordings,
+        an annotator labels the behaviors the policy presented, which of them are rare, and which are
+        spurious, for example reaching toward a table that is already cleared. These labels are used only for
+        evaluation; no method sees them.
+      </p>
+    </div>
+
+    <div class="chart" id="modes-chart">
+      <div class="modes-grid"></div>
+      <p class="chart-foot">
+        Means &plusmn; standard errors over 187 <em>MealAssist</em> decision points. Each baseline draws 128
+        samples per decision point; COMPASS stops early and draws fewer.
+      </p>
+    </div>
+
+    <div class="prose" style="margin-top: 24px;">
+      <p>
+        Both the sampler and the space in which repulsion acts matter. Under i.i.d. sampling, changing only
+        the metric from trajectory to outcome adds few valid modes, since a metric cannot expose a behavior
+        that sampling never drew. Changing only the sampler raises the valid-mode count and raises success
+        from 0&ndash;6% to 34&ndash;50%, but a bigger mode set is not automatically better: particle guidance
+        recalls few rare modes and fabricates spurious ones, especially when it repels raw actions. COMPASS
+        combines both factors and achieves the highest recall with almost no spurious modes. Rare-mode recall
+        matters for task success too, since an operator cannot select what is never shown.
+      </p>
+    </div>
+  </section>
+
+  <section class="section card-surface">
+    <div class="section-head">
+      <h2>Two design choices matter</h2>
+    </div>
+    <div class="ablations" id="ablation-charts"></div>
+    <div class="prose" style="margin-top: 24px;">
+      <p>
+        Predicting a sample's outcome from the <em>noised</em> chunk keeps the guidance gradient out of the
+        denoiser. Predicting from the one-step clean estimate is an easier regression problem, but that
+        estimate is a function of the noised chunk through the denoiser: backpropagating through it is
+        expensive, and the gradient it gives is rarely smooth enough to guide with. Treating the denoiser as a
+        constant avoids the backward pass, but then the map from noised chunk to clean estimate can reverse
+        orientation at steps where the denoiser's response is strong, so the update increases the penalty it
+        was meant to reduce.
+      </p>
+      <p>
+        Repulsion also needs committed targets. COMPASS repels across passes against fully denoised modes
+        rather than within a single pass, where co-samples push on each other while their outcomes are not yet
+        decided, which is unreliable because the outcome map encodes distinctions as fine as two grasps at
+        different points on the same object. A single pass of in-batch repulsion at a matched sample budget
+        saves 0.5&nbsp;seconds per decision point but costs 30 points of success rate and 27 points of
+        intent progress.
+      </p>
+    </div>
+  </section>
+
+  <!-- <section class="section card-surface">
+    <div class="section-head">
+      <h2>Recurring decisions make mistakes recoverable</h2>
+      <p>
+        The main failure case of COMPASS is a preview that omits the intended outcome. Because decision points
+        recur, many such cases are recoverable at the next one: if every offered mode picks up the milk
+        bottle, the operator can put it back down at the following decision point and run another subtask
+        first.
+      </p>
+    </div>
+    <div class="media duo">
+      <figure>
+        <div class="frame ratio-4x3">
+          <video data-slot controls muted playsinline preload="metadata" src="static/videos/recover_milk.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/recover_milk.mp4</span>
+            <span><em>MealAssist</em>: every offered mode picks up the milk, so at the next decision point the
+              operator selects putting it back down instead of pouring.</span>
+          </div>
+        </div>
+        <figcaption>Picking up the bottle, then setting it back down before pouring.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame ratio-4x3">
+          <video data-slot controls muted playsinline preload="metadata" src="static/videos/recover_grasp.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/recover_grasp.mp4</span>
+            <span><em>SnackPack</em>: distinct grasp points on one bag appear as distinct modes, and the
+              operator avoids the grasp that would leave the bag protruding.</span>
+          </div>
+        </div>
+        <figcaption>Grasp points on a single bag are distinct outcomes.</figcaption>
+      </figure>
+    </div>
+  </section> -->
+
+  <!-- ============================== FULL EPISODES ============================== -->
+  <div class="tagline" id="episodes">Full Episodes</div>
+  <section class="section card-surface">
+    <div class="section-head">
+      <h2>Full episodes at real-time speed</h2>
+      <p>Each marker is a subtask where the operator specifies intent by selecting an outcome mode at the corresponding decision point. Choose one to jump there.</p>
+    </div>
+
+    <div class="episodes">
+      <div class="seg" role="group" aria-label="Episode" data-group="episode">
+        <button type="button" aria-pressed="true"  data-val="ep-blockstack">BlockStack</button>
+        <button type="button" aria-pressed="false" data-val="ep-mealassist">MealAssist</button>
+        <button type="button" aria-pressed="false" data-val="ep-snackpack">SnackPack</button>
+      </div>
+
+      <!-- Each data-t is the second at which that decision point occurs; the button text is its label. -->
+      <div class="episode" id="ep-blockstack">
+        <div class="frame ratio-16x9">
+          <video data-slot controls muted playsinline preload="metadata" src="static/videos/episode_blockstack.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/episode_blockstack.mp4</span>
+            <span>Full <em>BlockStack</em> episode, uncut.</span>
+          </div>
+        </div>
+        <ol class="timeline" aria-label="Decision points">
+          <li><button type="button" data-t="2">Pick first block</button></li>
+          <li><button type="button" data-t="22">Pick second block</button></li>
+          <li><button type="button" data-t="35">Pick third block</button></li>
+          <li><button type="button" data-t="49">Pick fourth block</button></li>
+        </ol>
+      </div>
+
+      <div class="episode" id="ep-mealassist" hidden>
+        <div class="frame ratio-16x9">
+          <video data-slot controls muted playsinline preload="metadata" src="static/videos/episode_mealassist.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/episode_mealassist.mp4</span>
+            <span>Full <em>MealAssist</em> episode, uncut.</span>
+          </div>
+        </div>
+        <ol class="timeline" aria-label="Decision points">
+          <li><button type="button" data-t="0">Put out kitchenware</button></li>
+          <li><button type="button" data-t="46">Serve cookies</button></li>
+          <li><button type="button" data-t="68">Wait for user to eat</button></li>
+          <li><button type="button" data-t="83">Serve milk</button></li>
+          <li><button type="button" data-t="99">Wait for user to drink</button></li>
+          <li><button type="button" data-t="111">Clear leftovers</button></li>
+        </ol>
+      </div>
+
+      <div class="episode" id="ep-snackpack" hidden>
+        <div class="frame ratio-16x9">
+          <video data-slot controls muted playsinline preload="metadata" src="static/videos/episode_snackpack.mp4"></video>
+          <div class="ph">
+            <span class="ph-path">static/videos/episode_snackpack.mp4</span>
+            <span>Full <em>SnackPack</em> episode, uncut.</span>
+          </div>
+        </div>
+        <ol class="timeline" aria-label="Decision points">
+          <li><button type="button" data-t="1">Sort first bag</button></li>
+          <li><button type="button" data-t="21">Sort second bag</button></li>
+          <li><button type="button" data-t="34">Sort third bag</button></li>
+          <li><button type="button" data-t="63">Sort fourth bag</button></li>
+          <li><button type="button" data-t="79">Sort fifth bag</button></li>
+          <li><button type="button" data-t="98">Sort sixth bag</button></li>
+          <li><button type="button" data-t="113">Pack and seal left box</button></li>
+          <li><button type="button" data-t="168">Pack and seal right box</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== VR ============================== -->
+  <!-- <div class="tagline" id="vr">Deployment as a VR Application</div>
+  <section class="section card-surface">
+    <div class="section-head">
+      <h2>Stereoscopic, free-viewpoint previews on a Meta Quest 3</h2>
+      <p>
+        The headset application is built with Unity 6 and talks to the model server over WiFi. At 20&nbsp;Hz we
+        stream RGB-D images from the robot's downward-facing head camera to the headset, unproject the depth
+        into a point cloud, and anchor it in the headset's world space, while the server runs COMPASS on the
+        time-synchronized observations. At each decision point the app shows the discovered modes, each as a
+        sphere anchored at the end-effector position of its outcome. Hovering previews the mode's motion and
+        selecting it commands the robot, so the operator completes a full long-horizon task with a few taps
+        &mdash; one per decision point.
+      </p>
+    </div>
+    <figure class="media">
+      <div class="frame ratio-16x9">
+        <video data-slot controls muted playsinline preload="metadata" src="static/videos/vr_pov.mp4"></video>
+        <div class="ph">
+          <span class="ph-path">static/videos/vr_pov.mp4</span>
+          <span>Headset point-of-view recording of an operator completing a task.</span>
+        </div>
+      </div>
+    </figure>
+  </section> -->
+
+</main>
+
+<footer class="footer">
+  <p>Correspondence: <a href="mailto:isabeliu@mit.edu">isabeliu@mit.edu</a></p>
+</footer>
+
+<script src="static/js/site.js"></script>
+</body>
+</html>

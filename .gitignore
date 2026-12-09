@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+
+# Source recordings and exports. Only the encoded files under static/ ship.
+*.mov
+*.MOV
+*.avi
+*.mkv
+raw/
+.claude/
