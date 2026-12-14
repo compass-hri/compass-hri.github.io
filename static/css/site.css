@@ -505,6 +505,10 @@ a:hover { opacity: 0.8; }
   background: linear-gradient(90deg, var(--accent) 0%, rgba(212, 148, 10, 0.15) 40%, transparent 100%);
 }
 
+/* A centred label with no underline, for the citation at the end. */
+.tagline--plain { text-align: center; }
+.tagline--plain::after { display: none; }
+
 /* ---------- card surfaces ---------- */
 .card-surface {
   background: var(--bg-surface);
